@@ -1,0 +1,24 @@
+# Actions pinned by commit SHA; tools pinned by version.
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+env:
+  GOTOOLCHAIN: local
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: 1.27.5
+      - run: go test -count=1 ./...
+      - run: go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0 run
+      - run: go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...

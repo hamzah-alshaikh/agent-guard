@@ -1,0 +1,24 @@
+name: agent-guard
+description: Judges a pull request by the rules on the main branch. It never checks out or runs the pull request's code.
+inputs:
+  main:
+    description: The branch that holds the rules.
+    default: main
+  token:
+    description: Reads the repository. The workflow's own token is enough.
+    default: ${{ github.token }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+      with:
+        go-version: 1.27.5
+        cache: false
+    - shell: bash
+      env: # values go in as variables, never into the script's text
+        MAIN: ${{ inputs.main }}
+        TOKEN: ${{ inputs.token }}
+        REPOSITORY: ${{ github.server_url }}/${{ github.repository }}
+        BRANCH: ${{ github.head_ref }}
+        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      run: bash "$GITHUB_ACTION_PATH/action.sh"

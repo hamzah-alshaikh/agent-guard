@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "deny": ["Read(./**/.env)", "Read(./**/.env.*)", "Read(./secrets/**)", "Read(./**/*.key)", "Read(./**/*.pem)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash|PowerShell|Monitor|mcp__.*(merge|push_files|create_or_update_file|delete_file).*",
+        "hooks": [
+          { "type": "command", "command": "f=$(mktemp) && trap 'rm -f \"$f\"' EXIT && cat > \"$f\" && \"$HOME/go/bin/agent-guard\" claude-hook \"$f\" || exit 2" }
+        ]
+      }
+    ]
+  }
+}

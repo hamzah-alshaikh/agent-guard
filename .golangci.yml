@@ -1,0 +1,50 @@
+version: "2"
+
+run:
+  relative-path-mode: gitroot # exclusion paths below are anchored to the repo root
+
+linters:
+  default: standard # errcheck, govet, ineffassign, staticcheck, unused
+  enable:
+    - bodyclose
+    - contextcheck
+    - errorlint
+    - exhaustive
+    - forbidigo
+    - gocognit
+    - gocyclo
+    - gosec
+    - noctx
+    - nolintlint
+    - revive
+    - rowserrcheck
+    - sqlclosecheck
+  settings:
+    gocyclo:
+      min-complexity: 10 # "cyclomatic complexity <= 10"
+    gocognit:
+      min-complexity: 15
+    exhaustive:
+      default-signifies-exhaustive: false
+    nolintlint:
+      require-explanation: true # every //nolint says why
+      require-specific: true # and names the linter
+    forbidigo:
+      analyze-types: true # catches aliased imports
+      forbid:
+        - pattern: ^(fmt\.Print.*|print|println)$
+          msg: write to the given io.Writer
+        - pattern: ^log\.(Print|Fatal|Panic).*$
+          msg: return an error
+  exclusions:
+    generated: disable
+    rules:
+      - path: _test\.go$
+        linters: [gocyclo, gocognit]
+      - path: _test\.go$
+        linters: [gosec]
+        text: G404 # deterministic randomness is fine in tests
+
+formatters:
+  enable:
+    - gofmt

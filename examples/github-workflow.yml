@@ -1,0 +1,14 @@
+# Copy to .github/workflows/agent-guard.yml on your main branch, then make the check "agent-guard" required there.
+name: guard
+on: pull_request_target # the main branch's copy of this file runs, never the pull request's
+permissions:
+  contents: read
+jobs:
+  guard:
+    name: agent-guard
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      # Safer: pin the full commit hash of the release instead of the tag. Never add a step that runs the pull request's code.
+      - uses: hamzah-alshaikh/agent-guard@v0.2.0
+        # with: { main: master } # if your main branch is not called main

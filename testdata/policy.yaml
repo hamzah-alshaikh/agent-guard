@@ -1,0 +1,31 @@
+# The rules of an invented online shop. The tests use every key.
+protected: [".agents/**", "AGENTS.md", "CLAUDE.md", "docs/rules/**", "tools/agent-guard/**"]
+scanner_settings: [".golangci.yml", ".semgrep/**", ".semgrepignore", ".gitleaksignore"]
+shared: ["docs/notes/**"]
+issue: 'SHOP-\d+'
+branches:
+  - match: 'team/cart/{issue}(-[a-z0-9]+)*'
+    paths: ["services/cart/**", "services/catalog/**", "docs/services/cart.md", "docs/services/catalog.md"]
+    go_work_use: true
+  - match: 'team/orders/{issue}(-[a-z0-9]+)*'
+    paths: ["services/orders/**", "services/search/**", "docs/services/orders.md", "docs/services/search.md"]
+    go_work_use: true
+  - match: 'team/web/{issue}(-[a-z0-9]+)*'
+    paths: ["web/**", "e2e/**", "docs/demo/**"]
+  - match: 'platform/[A-Za-z0-9][A-Za-z0-9._-]*'
+    paths: ["libs/**", "api/**", "config/**", "infra/**", "tools/**", "docs/**", "Taskfile.yml", "go.work", "go.work.sum"]
+  - match: 'schema/[A-Za-z0-9][A-Za-z0-9._-]*'
+    paths: ["api/**", "config/**"]
+  - match: 'docs/[A-Za-z0-9][A-Za-z0-9._-]*'
+    paths: ["docs/**"]
+  - match: 'admin/[A-Za-z0-9][A-Za-z0-9._-]*'
+    owner: true
+    paths: ["go.work", "go.work.sum", "Taskfile.yml", "docs/proposals/**"]
+generated: ["api/gen/go/**"]
+guarded_tests: ["libs/go/price/**", "libs/go/auth/**", "services/orders/**"]
+banned_imports:
+  - packages: ["crypto", "golang.org/x/crypto"]
+    except: {"libs/go/safecrypto/**": ["crypto", "golang.org/x/crypto/argon2"]}
+    why: cryptography only through libs/go/safecrypto
+commit_subject: '(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\([a-z0-9][a-z0-9/_-]*\))?!?: [^\s(].* \({issue}\)'
+commit_example: "feat(cart): empty old carts (SHOP-2103)"

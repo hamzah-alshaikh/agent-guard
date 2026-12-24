@@ -1,0 +1,9 @@
+# Copy to .agent-guard.yaml in the root of your project, on main. Every key is explained in README.md.
+protected: ["AGENTS.md", "CLAUDE.md"]
+owner_may_delete_tests: true # to remove or move old tests, on an owner branch only
+branches:
+  - match: 'owner/.+' # your own branches, for the protected files
+    owner: true
+    paths: ["**"]
+  - match: '.+' # every other branch except main
+    paths: ["**"]

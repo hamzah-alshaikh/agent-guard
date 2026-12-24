@@ -1,0 +1,7 @@
+protected: ["go.mod", "go.sum", ".golangci.yml"]
+branches:
+  - match: 'owner/.+'
+    owner: true
+    paths: ["**"]
+  - match: '.+'
+    paths: ["**"]
