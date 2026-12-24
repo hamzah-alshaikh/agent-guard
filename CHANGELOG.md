@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.2.0 (not released yet)
+## v0.2.0 (2026-12-25)
 ### Added
 - `agent-guard init` writes starter rules and the Claude Code hook. It never overwrites a file.
 - `agent-guard doctor` checks the rules, the hook and the installed program, and says how to fix a problem.
